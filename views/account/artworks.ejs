@@ -1,0 +1,21 @@
+<%- include("_top", { tab: "artworks" }) %>
+<div class="latest-head"><h1>Eserlerim</h1><a href="/account/artworks/add" class="btn btn-gold">Eser ekle</a></div>
+<% if (artworks.length) { %>
+<ul class="rows">
+    <% artworks.forEach(item => { %>
+    <li>
+        <img src="/uploads/<%= item.image %>" alt="">
+        <div class="grow">
+            <h2><% if (item.isPublished) { %><a href="/artwork/<%= item.slug %>"><%= item.title %></a><% } else { %><%= item.title %><% } %></h2>
+            <p><%= item.category.name %> · <%= item.isPublished ? "Yayında" : "Taslak" %> · <%= Number(item.price) > 0 ? money(item.price) : "Satılık değil" %></p>
+        </div>
+        <a class="link" href="/account/artworks/edit/<%= item.id %>" aria-label="Düzenle: <%= item.title %>">Düzenle</a>
+        <form action="/account/artworks/delete/<%= item.id %>" method="POST" onsubmit="return confirm('Bu eser kalıcı olarak silinsin mi?')">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="link" aria-label="Sil: <%= item.title %>">Sil</button>
+        </form>
+    </li>
+    <% }) %>
+</ul>
+<% } else { %><p>Henüz eser eklemedin. İlk eserini ekleyince sanatçılar sayfasında da görünürsün.</p><% } %>
+<%- include("_bottom") %>

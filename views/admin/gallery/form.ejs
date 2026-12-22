@@ -1,0 +1,41 @@
+<%- include("../partials/top", { active: "gallery" }) %>
+<%
+    const errs = locals.errors || [];
+    const old = locals.old || {};
+%>
+<h1><%= title %></h1>
+
+<% if (errs.length) { %>
+<div class="notice error" role="alert"><ul><% errs.forEach(e => { %><li><%= e %></li><% }) %></ul></div>
+<% } %>
+
+<form class="edit-form" action="<%= action %>?_csrf=<%= locals.csrfToken %>" method="POST" enctype="multipart/form-data" novalidate>
+    <div class="mb-4">
+        <label class="form-label" for="title">Başlık</label>
+        <input class="form-control" id="title" name="title" type="text" maxlength="150" value="<%= old.title || '' %>" required>
+    </div>
+    <div class="mb-4">
+        <label class="form-label" for="categoryId">Kategori</label>
+        <select class="form-control" id="categoryId" name="categoryId" required>
+            <option value="">Seç</option>
+            <% categories.forEach(c => { %><option value="<%= c.id %>"<%= c.id === old.categoryId ? ' selected' : '' %>><%= c.name %></option><% }) %>
+        </select>
+    </div>
+    <div class="mb-4">
+        <label class="form-label" for="description">Açıklama</label>
+        <textarea class="form-control" id="description" name="description" rows="4"><%= old.description || '' %></textarea>
+        <div class="form-text">İsteğe bağlı.</div>
+    </div>
+    <div class="mb-4">
+        <label class="form-label" for="image">Resim</label>
+        <% if (old.image) { %><img class="current-image" src="/uploads/<%= old.image %>" alt="Şu anki resim"><% } %>
+        <input class="form-control" id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+        <div class="form-text">JPG, PNG veya WEBP, en fazla 5 MB.<% if (old.image) { %> Yeni resim seçmezsen şu anki kalır.<% } %></div>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-gold">Kaydet</button>
+        <a href="/admin/gallery">Vazgeç</a>
+    </div>
+</form>
+
+<%- include("../partials/bottom") %>

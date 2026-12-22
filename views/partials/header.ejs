@@ -1,0 +1,43 @@
+<header class="top">
+  <div class="handle">
+    <a href="/" class="logo">ARTORA</a>
+    <nav class="menu" aria-label="Ana menü">
+      <% const menu = [["/", "Ana sayfa", "home"], ["/explore", "Keşfet", "explore"], ["/artists", "Sanatçılar", "artists"], ["/gallery", "Galeri", "gallery"], ["/news", "Haberler", "news"]]; %>
+      <% menu.forEach(([href, text, key]) => { %>
+        <a href="<%= href %>" class="smear<%= locals.active === key ? ' active' : '' %>"><%= text %></a>
+      <% }) %>
+    </nav>
+    <div class="handle-actions">
+      <% if (locals.currentUser) { %>
+        <a href="/account" class="login">Atölyem</a>
+        <a href="/account/cart" class="login cart" aria-label="Sepet, <%= locals.cartCount || 0 %> eser">Sepet<b class="num"><%= locals.cartCount || 0 %></b></a>
+        <% if (locals.role === "admin") { %><a href="/admin" class="login">Panel</a><% } %>
+        <form action="/auth/logout" method="POST" class="logout-form">
+            <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+          <button type="submit" class="logout">Çıkış</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/login" class="login">Giriş yap</a>
+      <% } %>
+    </div>
+  </div>
+  <div class="ferrule" aria-hidden="true"></div>
+  <div class="bristles" aria-hidden="true">
+    <svg viewBox="0 0 150 64" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hair" x1="0" x2="1">
+          <stop offset="0" stop-color="#d9cfc6"/><stop offset=".34" stop-color="#a99a8f"/>
+          <stop offset=".52" stop-color="#7c1d31"/><stop offset="1" stop-color="#4a0c18"/>
+        </linearGradient>
+        <linearGradient id="hairShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#hair)" d="M0 6 C46 2 96 8 128 22 C142 28 150 32 149 36 C144 44 110 58 0 58 Z"/>
+      <path fill="url(#hairShade)" d="M0 6 C46 2 96 8 128 22 C142 28 150 32 149 36 C144 44 110 58 0 58 Z"/>
+      <g stroke="rgba(255,255,255,.28)" stroke-width=".6" fill="none"><path d="M2 14 C46 12 92 16 134 28"/><path d="M2 24 C50 23 98 25 140 33"/><path d="M2 34 C52 35 100 36 144 37"/><path d="M2 46 C46 47 96 46 132 43"/></g>
+      <path d="M108 30 C122 27 138 29 146 35 C144 40 138 42 135 44 L125 44 C121 39 114 35 108 34 Z" fill="#8e2439"/><path d="M114 31 C124 29 134 30 140 33" stroke="#f2c7cf" stroke-width="1" fill="none" opacity=".6"/>
+    </svg>
+    <div class="drip"><span class="bead"></span><span class="bead"></span><span class="bead"></span></div>
+  </div>
+</header>

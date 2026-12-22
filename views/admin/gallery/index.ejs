@@ -1,0 +1,38 @@
+<%- include("../partials/top", { active: "gallery" }) %>
+<div class="page-head">
+    <h1>Resim galerisi</h1>
+    <a href="/admin/gallery/add" class="btn btn-gold">Resim ekle</a>
+</div>
+
+<% if (locals.message) { %><p class="notice ok" role="status"><%= message %></p><% } %>
+
+<% if (images.length) { %>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th scope="col">Resim</th><th scope="col">Başlık</th><th scope="col">Kategori</th><th scope="col">Tarih</th><th scope="col">İşlem</th></tr></thead>
+        <tbody>
+        <% images.forEach(item => { %>
+            <tr>
+                <td><img class="thumb" src="/uploads/<%= item.image %>" alt=""></td>
+                <td class="wrap"><%= item.title %></td>
+                <td><%= item.category.name %></td>
+                <td><%= item.createdAt.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) %></td>
+                <td>
+                    <div class="row-actions">
+                        <a href="/admin/gallery/edit/<%= item.id %>" aria-label="Düzenle: <%= item.title %>">Düzenle</a>
+                        <form action="/admin/gallery/delete/<%= item.id %>" method="POST" onsubmit="return confirm('Bu resim kalıcı olarak silinsin mi?')">
+                            <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+                            <button type="submit" class="link-danger-artora" aria-label="Sil: <%= item.title %>">Sil</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</div>
+<% } else { %>
+<p class="empty">Galeride henüz resim yok. "Resim ekle" ile ilkini yükleyebilirsin.</p>
+<% } %>
+
+<%- include("../partials/bottom") %>

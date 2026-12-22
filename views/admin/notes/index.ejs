@@ -1,0 +1,24 @@
+<%- include("../partials/top", { active: "notes" }) %>
+<h1>Ziyaretçi notları</h1>
+<% if (locals.message) { %><p class="notice ok" role="status"><%= message %></p><% } %>
+<% if (notes.length) { %>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th scope="col">Not</th><th scope="col">Yazan</th><th scope="col">Tarih</th><th scope="col">İşlem</th></tr></thead>
+        <tbody>
+        <% notes.forEach(note => { %>
+            <tr>
+                <td class="wrap"><%= note.text %></td>
+                <td><%= note.author %><% if (note.user) { %><br><small><%= note.user.email %></small><% } %></td>
+                <td><%= date(note.createdAt) %></td>
+                <td><form action="/admin/notes/delete/<%= note.id %>" method="POST" onsubmit="return confirm('Bu not kaldırılsın mı?')">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button type="submit" class="link-danger-artora" aria-label="Kaldır: <%= note.text %>">Kaldır</button>
+                </form></td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</div>
+<% } else { %><p class="empty">Henüz not yok.</p><% } %>
+<%- include("../partials/bottom") %>

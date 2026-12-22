@@ -1,0 +1,15 @@
+<%- include("_top", { tab: "profile" }) %>
+<div class="latest-head"><h1>Profilim</h1><a href="/artist/<%= currentUser.slug %>" class="btn btn-line">Profil sayfamı gör →</a></div>
+<form class="site-form" action="/account/profile?_csrf=<%= csrfToken %>" method="POST" enctype="multipart/form-data" novalidate>
+    <div class="field-row">
+        <div class="field"><label for="name">Ad</label><input id="name" name="name" type="text" maxlength="100" value="<%= old.name || '' %>" required></div>
+        <div class="field"><label for="surname">Soyad</label><input id="surname" name="surname" type="text" maxlength="100" value="<%= old.surname || '' %>" required></div>
+    </div>
+    <div class="field"><label for="bio">Tanıtım yazısı</label><textarea id="bio" name="bio" rows="6" maxlength="1000"><%= old.bio || '' %></textarea></div>
+    <div class="field"><label for="image">Profil fotoğrafı</label>
+        <% if (old.avatar) { %><img class="current" src="/uploads/<%= old.avatar %>" alt="Şu anki fotoğraf"><% } %>
+        <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+        <small>İsteğe bağlı. En fazla 5 MB.</small></div>
+    <div class="actions"><button type="submit" class="btn btn-gold">Kaydet</button></div>
+</form>
+<%- include("_bottom") %>

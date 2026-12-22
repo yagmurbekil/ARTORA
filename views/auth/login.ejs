@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header", { active: "" }) %>
+
+<%
+    const errs = locals.errors || [];
+    const old = locals.old || {};
+%>
+<main class="auth wall">
+    <div class="auth-art" aria-hidden="true">
+        <figure class="frame"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Gustav_Klimt_016.jpg/960px-Gustav_Klimt_016.jpg" alt=""></figure>
+        <p class="wall-note">[ Salon seni bekliyor ]</p>
+    </div>
+
+    <section class="auth-card">
+        <div class="kicker"><span class="roman">II</span><span class="rule"></span><span class="label">Giriş yap</span></div>
+        <h1 class="h2">Tekrar <em>hoş geldin.</em></h1>
+        <p class="lead">Koleksiyonuna, sepetine ve atölyene kaldığın yerden devam et.</p>
+
+        <% if (locals.success) { %>
+            <div class="alert alert-ok" role="status"><%= success %></div>
+        <% } %>
+        <% if (errs.length) { %>
+            <div class="alert alert-error" role="alert">
+                <ul><% errs.forEach(e => { %><li><%= e %></li><% }) %></ul>
+            </div>
+        <% } %>
+
+        <form action="/auth/login" method="POST" novalidate>
+            <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+            <div class="field">
+                <label for="email">E-posta</label>
+                <input id="email" name="email" type="email" value="<%= old.email || '' %>" autocomplete="email" required>
+            </div>
+            <div class="field">
+                <label for="password">Şifre</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-gold">Giriş yap →</button>
+        </form>
+        <p class="auth-switch">Hesabın yok mu? <a href="/auth/register">Sanatçı ol</a></p>
+    </section>
+</main>
+
+<%- include("../partials/footer") %>
+</body>
+</html>

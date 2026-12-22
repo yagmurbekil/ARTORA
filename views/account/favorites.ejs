@@ -1,0 +1,5 @@
+<%- include("_top", { tab: "favorites" }) %>
+<h1>Koleksiyonum</h1>
+<% if (artworks.length) { %><div class="works"><% artworks.forEach(item => { %><%- include("../partials/artwork-card", { item }) %><% }) %></div>
+<% } else { %><p>Koleksiyonun boş. Bir eserin sayfasında "Koleksiyonuma ekle" düğmesine basabilirsin.</p><a href="/explore" class="btn btn-gold">Eserleri keşfet →</a><% } %>
+<%- include("_bottom") %>

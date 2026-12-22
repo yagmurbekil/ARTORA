@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header", { active: "gallery" }) %>
+<main class="page wall">
+    <div class="page-wide">
+        <h1>Resim <em>galerisi</em></h1>
+        <nav class="chips" aria-label="Kategoriler">
+            <a href="/gallery"<%- selected ? '' : ' class="on" aria-current="page"' %>>Tümü</a>
+            <% categories.forEach(c => { const on = selected && selected.id === c.id; %>
+            <a href="/gallery?category=<%= c.slug %>"<%- on ? ' class="on" aria-current="page"' : '' %>><%= c.name %></a>
+            <% }) %>
+        </nav>
+        <% if (items.length) { %>
+        <div class="gallery-grid" id="gallery">
+            <% items.forEach(item => { %>
+            <figure>
+                <button type="button" class="frame" data-title="<%= item.title %>" data-text="<%= item.text %>" data-link="<%= item.link %>" aria-label="Büyüt: <%= item.title %>"><img src="/uploads/<%= item.image %>" alt="<%= item.title %>" loading="lazy"></button>
+                <figcaption><b><%= item.title %></b><span><%= item.category %></span></figcaption>
+            </figure>
+            <% }) %>
+        </div>
+        <dialog class="lightbox" id="lightbox" aria-label="Büyük resim">
+            <img src="data:," alt="">
+            <h2></h2><p></p>
+            <a class="link" id="lightbox-link" href="#">Eserin sayfasına git →</a>
+            <div class="lightbox-nav"><button type="button" data-step="-1">← Önceki</button><button type="button" data-close>Kapat</button><button type="button" data-step="1">Sonraki →</button></div>
+        </dialog>
+        <% } else { %><p><%= selected ? "Bu kategoride henüz resim yok." : "Galeride henüz resim yok." %></p><% } %>
+    </div>
+</main>
+<%- include("../partials/footer") %>
+<script src="/js/gallery.js"></script>
+</body>
+</html>

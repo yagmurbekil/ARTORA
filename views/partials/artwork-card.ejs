@@ -1,0 +1,5 @@
+<a class="work-card" href="/artwork/<%= item.slug %>">
+    <div class="frame"><img src="/uploads/<%= item.image %>" alt="" loading="lazy"></div>
+    <h3><%= item.title %></h3>
+    <p><% if (item.user) { %><%= item.user.name %> <%= item.user.surname %><% } else { %><%= item.category.name %><% } %><b class="num"><%= Number(item.price) > 0 ? money(item.price) : "Sergide" %></b></p>
+</a>

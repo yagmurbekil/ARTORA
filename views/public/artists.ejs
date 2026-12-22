@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header", { active: "artists" }) %>
+<main class="page wall">
+    <div class="page-wide">
+        <h1>ARTORA <em>sanatçıları</em></h1>
+        <% if (artists.length) { %>
+        <div class="artists">
+            <% artists.forEach(a => { %>
+            <a href="/artist/<%= a.slug %>">
+                <div class="frame oval"><img src="/uploads/<%= a.avatar || a.artworks[0].image %>" alt="" loading="lazy"></div>
+                <h2><%= a.name %> <%= a.surname %></h2>
+                <p><%= a.artworks.length %> eser</p>
+            </a>
+            <% }) %>
+        </div>
+        <% } else { %><p>Henüz eser yayınlayan sanatçı yok.</p><% } %>
+    </div>
+</main>
+<%- include("../partials/footer") %>
+</body>
+</html>

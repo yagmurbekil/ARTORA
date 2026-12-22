@@ -1,0 +1,21 @@
+<%- include("_top", { tab: "artworks" }) %>
+<h1><%= title %></h1>
+<form class="site-form" action="<%= action %>?_csrf=<%= csrfToken %>" method="POST" enctype="multipart/form-data" novalidate>
+    <div class="field"><label for="title">Eserin adı</label><input id="title" name="title" type="text" maxlength="150" value="<%= old.title || '' %>" required></div>
+    <div class="field-row">
+        <div class="field"><label for="categoryId">Kategori</label>
+            <select id="categoryId" name="categoryId" required>
+                <option value="">Seç</option>
+                <% categories.forEach(c => { %><option value="<%= c.id %>"<%= c.id === old.categoryId ? ' selected' : '' %>><%= c.name %></option><% }) %>
+            </select></div>
+        <div class="field"><label for="price">Fiyat (₺)</label><input id="price" name="price" type="number" min="0" max="1000000" step="0.01" value="<%= Number(old.price) || 0 %>"><small>0 yazarsan eser sadece sergilenir.</small></div>
+    </div>
+    <div class="field"><label for="description">Açıklama</label><textarea id="description" name="description" rows="5"><%= old.description || '' %></textarea></div>
+    <label class="check"><input name="isPublished" type="checkbox"<%= old.isPublished ? ' checked' : '' %>> Yayınla</label>
+    <div class="field"><label for="image">Resim</label>
+        <% if (old.image) { %><img class="current" src="/uploads/<%= old.image %>" alt="Şu anki resim"><% } %>
+        <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+        <small>JPG, PNG veya WEBP, en fazla 5 MB.<% if (old.image) { %> Yeni resim seçmezsen şu anki kalır.<% } %></small></div>
+    <div class="actions"><button type="submit" class="btn btn-gold">Kaydet</button><a class="link" href="/account">Vazgeç</a></div>
+</form>
+<%- include("_bottom") %>

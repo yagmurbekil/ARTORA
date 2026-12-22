@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header", { active: "sitemap" }) %>
+<main class="page wall">
+    <div class="page-wide">
+        <h1>Site <em>haritası</em></h1>
+        <div class="map">
+            <section>
+                <h2>Sayfalar</h2>
+                <ul>
+                    <li><a href="/">Ana sayfa</a></li>
+                    <li><a href="/explore">Keşfet</a></li>
+                    <li><a href="/artists">Sanatçılar</a></li>
+                    <li><a href="/gallery">Resim galerisi</a></li>
+                    <li><a href="/news">Haberler</a></li>
+                    <% if (!locals.currentUser) { %><li><a href="/auth/login">Giriş yap</a></li>
+                    <li><a href="/auth/register">Kayıt ol</a></li><% } %>
+                    <% if (locals.role === "admin") { %><li><a href="/admin">Yönetim paneli</a></li><% } %>
+                </ul>
+            </section>
+            <section>
+                <h2>Kategoriler</h2>
+                <ul><% categories.forEach(c => { %><li><a href="/category/<%= c.slug %>"><%= c.name %></a></li><% }) %></ul>
+            </section>
+            <section>
+                <h2>Sanatçılar</h2>
+                <% if (artists.length) { %><ul><% artists.forEach(a => { %><li><a href="/artist/<%= a.slug %>"><%= a.name %> <%= a.surname %></a></li><% }) %></ul>
+                <% } else { %><p>Henüz eser yayınlayan sanatçı yok.</p><% } %>
+            </section>
+            <section>
+                <h2>Eserler</h2>
+                <% if (artworks.length) { %><ul><% artworks.forEach(a => { %><li><a href="/artwork/<%= a.slug %>"><%= a.title %></a></li><% }) %></ul>
+                <% } else { %><p>Henüz yayınlanmış eser yok.</p><% } %>
+            </section>
+            <section>
+                <h2>Haberler</h2>
+                <% if (news.length) { %><ul><% news.forEach(n => { %><li><a href="/news/<%= n.slug %>"><%= n.title %></a></li><% }) %></ul>
+                <% } else { %><p>Henüz yayınlanmış haber yok.</p><% } %>
+            </section>
+        </div>
+    </div>
+</main>
+<%- include("../partials/footer") %>
+</body>
+</html>

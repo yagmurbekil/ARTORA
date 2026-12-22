@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | ARTORA Yönetim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin-sidebar.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<%
+    const menu = [
+        ["dashboard", "Genel bakış", "/admin"],
+        ["categories", "Kategoriler", "/admin/categories"],
+        ["announcements", "Haberler", "/admin/announcements"],
+        ["gallery", "Resim galerisi", "/admin/gallery"],
+        ["artworks", "Eserler", "/admin/artworks"],
+        ["orders", "Siparişler", "/admin/orders"],
+        ["notes", "Ziyaretçi notları", "/admin/notes"],
+        ["users", "Kullanıcılar", "/admin/users"]
+    ];
+%>
+<div class="d-flex" id="wrapper">
+    <aside id="sidebar-wrapper">
+        <div class="sidebar-heading"><a href="/">ARTORA</a></div>
+        <nav class="list-group list-group-flush" aria-label="Yönetim menüsü">
+            <% menu.forEach(([key, text, href]) => { %>
+                <% if (href) { %>
+                    <a class="list-group-item<%= locals.active === key ? ' active' : '' %>" href="<%= href %>"<% if (locals.active === key) { %> aria-current="page"<% } %>><%= text %></a>
+                <% } else { %>
+                    <span class="list-group-item soon"><%= text %> <small>yakında</small></span>
+                <% } %>
+            <% }) %>
+        </nav>
+    </aside>
+
+    <div id="page-content-wrapper">
+        <header class="topbar">
+            <button class="btn btn-artora" id="sidebarToggle" type="button">Menü</button>
+            <div class="right">
+                <% if (locals.currentUser) { %><span class="who"><%= currentUser.name %> <%= currentUser.surname %></span><% } %>
+                <a href="/">Siteye dön</a>
+                <form action="/auth/logout" method="POST">
+                    <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+                    <button type="submit" class="btn btn-artora">Çıkış</button>
+                </form>
+            </div>
+        </header>
+        <main class="panel-body">

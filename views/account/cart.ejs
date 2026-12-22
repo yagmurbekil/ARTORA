@@ -1,0 +1,26 @@
+<%- include("_top", { tab: "cart" }) %>
+<h1>Sepetim</h1>
+<% if (artworks.length) { %>
+<ul class="rows">
+    <% artworks.forEach(item => { %>
+    <li>
+        <img src="/uploads/<%= item.image %>" alt="">
+        <div class="grow"><h2><a href="/artwork/<%= item.slug %>"><%= item.title %></a></h2><p><%= item.user.name %> <%= item.user.surname %></p></div>
+        <b class="price num"><%= money(item.price) %></b>
+        <form action="/account/cart/remove/<%= item.id %>" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="link" aria-label="Sepetten çıkar: <%= item.title %>">Çıkar</button>
+        </form>
+    </li>
+    <% }) %>
+</ul>
+<div class="checkout">
+    <p>Toplam <b class="price num"><%= money(total) %></b></p>
+    <form action="/account/orders" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="btn btn-gold">Demo siparişi oluştur</button>
+    </form>
+    <small>Bu bir demo. Ödeme alınmaz, kart bilgisi istenmez.</small>
+</div>
+<% } else { %><p>Sepetin boş.</p><a href="/explore" class="btn btn-gold">Eserleri keşfet →</a><% } %>
+<%- include("_bottom") %>

@@ -1,0 +1,27 @@
+<%- include("../partials/top", { active: "orders" }) %>
+<h1>Siparişler</h1>
+<% if (locals.message) { %><p class="notice ok" role="status"><%= message %></p><% } %>
+<% if (orders.length) { %>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th scope="col">No</th><th scope="col">Müşteri</th><th scope="col">Eserler</th><th scope="col">Toplam</th><th scope="col">Tarih</th><th scope="col">Durum</th></tr></thead>
+        <tbody>
+        <% orders.forEach(order => { %>
+            <tr>
+                <td><%= order.id %></td>
+                <td><%= order.user.name %> <%= order.user.surname %></td>
+                <td class="wrap"><%= order.orderItems.map(i => i.title).join(", ") %></td>
+                <td><%= money(order.totalPrice) %></td>
+                <td><%= date(order.createdAt) %></td>
+                <td><form class="row-actions" action="/admin/orders/status/<%= order.id %>" method="POST">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <select class="form-control" name="status" aria-label="Sipariş <%= order.id %> durumu"><% Object.entries(statuses).forEach(([key, text]) => { %><option value="<%= key %>"<%= order.status === key ? ' selected' : '' %>><%= text %></option><% }) %></select>
+                    <button type="submit" class="link-danger-artora">Kaydet</button>
+                </form></td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</div>
+<% } else { %><p class="empty">Henüz sipariş yok.</p><% } %>
+<%- include("../partials/bottom") %>

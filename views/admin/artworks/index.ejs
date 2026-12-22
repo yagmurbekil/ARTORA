@@ -1,0 +1,27 @@
+<%- include("../partials/top", { active: "artworks" }) %>
+<h1>Eserler</h1>
+<% if (locals.message) { %><p class="notice ok" role="status"><%= message %></p><% } %>
+<% if (artworks.length) { %>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th scope="col">Resim</th><th scope="col">Eser</th><th scope="col">Sanatçı</th><th scope="col">Kategori</th><th scope="col">Fiyat</th><th scope="col">Durum</th><th scope="col">İşlem</th></tr></thead>
+        <tbody>
+        <% artworks.forEach(item => { %>
+            <tr>
+                <td><img class="thumb" src="/uploads/<%= item.image %>" alt=""></td>
+                <td class="wrap"><%= item.title %></td>
+                <td><%= item.user.name %> <%= item.user.surname %></td>
+                <td><%= item.category.name %></td>
+                <td><%= money(item.price) %></td>
+                <td><span class="role<%= item.isPublished ? ' admin' : '' %>"><%= item.isPublished ? "Yayında" : "Taslak" %></span></td>
+                <td><div class="row-actions">
+                    <form action="/admin/artworks/toggle/<%= item.id %>" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="link-danger-artora" aria-label="<%= item.title %>: <%= item.isPublished ? 'yayından kaldır' : 'yayınla' %>"><%= item.isPublished ? "Yayından kaldır" : "Yayınla" %></button></form>
+                    <form action="/admin/artworks/delete/<%= item.id %>" method="POST" onsubmit="return confirm('Bu eser kalıcı olarak silinsin mi?')"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="link-danger-artora" aria-label="Sil: <%= item.title %>">Sil</button></form>
+                </div></td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</div>
+<% } else { %><p class="empty">Henüz eser yok. Eserleri kullanıcılar kendi atölyelerinden ekler.</p><% } %>
+<%- include("../partials/bottom") %>

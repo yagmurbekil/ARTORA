@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header", { active: "news" }) %>
+<main class="page wall">
+    <article class="article">
+        <a class="back" href="/news">← Tüm haberler</a>
+        <h1><%= item.title %></h1>
+        <p class="meta"><%= item.createdAt.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) %><% if (item.user) { %> · <%= item.user.name %> <%= item.user.surname %><% } %></p>
+        <% if (item.image) { %><div class="frame"><img src="/uploads/<%= item.image %>" alt="<%= item.title %>"></div><% } %>
+        <div class="article-body"><%= item.content %></div>
+    </article>
+</main>
+<%- include("../partials/footer") %>
+</body>
+</html>

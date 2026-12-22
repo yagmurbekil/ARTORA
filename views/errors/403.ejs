@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header") %>
+<main class="page wall">
+    <div class="page-inner">
+        <div class="big">403</div>
+        <h1>Bu salon <em>yalnızca yetkililere</em> açık.</h1>
+        <p><%= locals.message || "Bu sayfayı görmek için gerekli yetkiye sahip değilsin." %></p>
+        <a href="/" class="btn btn-gold">Ana sayfaya dön →</a>
+    </div>
+</main>
+<%- include("../partials/footer") %>
+</body>
+</html>

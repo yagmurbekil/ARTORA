@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header", { active: "explore" }) %>
+<main class="page wall">
+    <div class="page-wide exhibit">
+        <div class="exhibit-art"><div class="frame"><img src="/uploads/<%= artwork.image %>" alt="<%= artwork.title %>"></div></div>
+        <div class="exhibit-text">
+            <a class="link" href="/category/<%= artwork.category.slug %>"><%= artwork.category.name %></a>
+            <h1><%= artwork.title %></h1>
+            <p class="by">Sanatçı: <a class="link" href="/artist/<%= artwork.user.slug %>"><%= artwork.user.name %> <%= artwork.user.surname %></a></p>
+            <% if (artwork.description) { %><div class="article-body"><%= artwork.description %></div><% } %>
+            <p class="price num"><%= Number(artwork.price) > 0 ? money(artwork.price) : "Satılık değil, sadece sergide" %></p>
+            <div class="actions">
+            <% if (isOwner) { %>
+                <a href="/account/artworks/edit/<%= artwork.id %>" class="btn btn-gold">Eserini düzenle</a>
+            <% } else if (!locals.currentUser) { %>
+                <a href="/auth/login" class="btn btn-gold">Koleksiyon ve sepet için giriş yap</a>
+            <% } else { %>
+                <% if (inCart) { %><a href="/account/cart" class="btn btn-gold">Sepette, sepete git →</a>
+                <% } else if (Number(artwork.price) > 0) { %>
+                <form action="/account/cart/add/<%= artwork.id %>" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="btn btn-gold">Sepete ekle</button></form>
+                <% } %>
+                <form action="/account/favorites/<%= artwork.id %>" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="btn btn-line"><%= isFavorite ? "Koleksiyonumdan çıkar" : "Koleksiyonuma ekle" %></button></form>
+            <% } %>
+            </div>
+            <p class="meta"><%= favoriteCount %> kişinin koleksiyonunda · <%= date(artwork.createdAt) %></p>
+        </div>
+    </div>
+</main>
+<%- include("../partials/footer") %>
+</body>
+</html>

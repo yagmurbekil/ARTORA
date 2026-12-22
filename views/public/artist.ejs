@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header", { active: "artists" }) %>
+<main>
+<section class="atelier wall profile">
+  <div class="atelier-grid">
+    <%- include("../partials/apron", artist.avatar ? { portrait: "/uploads/" + artist.avatar } : { initials: artist.name[0] + artist.surname[0] }) %>
+    <div class="artist">
+      <h1><%= artist.name %> <em><%= artist.surname %></em></h1>
+      <p class="bio"><%= artist.bio || "Bu sanatçı henüz kendini tanıtmadı." %></p>
+      <div class="facts">
+        <div><b class="num"><%= artworks.length %></b><span class="label">Eser</span></div>
+        <div><b class="num"><%= favoriteCount %></b><span class="label">Koleksiyona ekleme</span></div>
+      </div>
+      <% if (isOwner) { %><a href="/account/profile" class="btn btn-gold">Profilini düzenle</a><% } %>
+    </div>
+  </div>
+</section>
+<section class="latest wall">
+  <div class="page-wide">
+    <h2 class="h2">Atölyeden <em>eserler</em></h2>
+    <% if (artworks.length) { %><div class="works"><% artworks.forEach(item => { %><%- include("../partials/artwork-card", { item }) %><% }) %></div>
+    <% } else { %><p>Henüz yayınlanmış eser yok.</p><% } %>
+  </div>
+</section>
+</main>
+<%- include("../partials/footer") %>
+</body>
+</html>

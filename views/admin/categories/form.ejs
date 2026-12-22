@@ -1,0 +1,10 @@
+<%- include("../partials/top", { active: "categories" }) %>
+<h1><%= title %></h1>
+<% if (locals.error) { %><p class="notice error" role="alert"><%= error %></p><% } %>
+<form class="edit-form" action="/admin/categories/edit/<%= id %>" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="mb-4"><label class="form-label" for="name">Ad</label>
+    <input class="form-control" id="name" name="name" type="text" maxlength="100" value="<%= name %>" required></div>
+    <div class="form-actions"><button type="submit" class="btn btn-gold">Kaydet</button><a href="/admin/categories">Vazgeç</a></div>
+</form>
+<%- include("../partials/bottom") %>

@@ -1,0 +1,32 @@
+<%- include("../partials/top", { active: "categories" }) %>
+<h1>Kategoriler</h1>
+<% if (locals.message) { %><p class="notice ok" role="status"><%= message %></p><% } %>
+<% if (locals.error) { %><p class="notice error" role="alert"><%= error %></p><% } %>
+
+<form class="inline-form" action="/admin/categories/add" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div><label class="form-label" for="name">Yeni kategori</label>
+    <input class="form-control" id="name" name="name" type="text" maxlength="100" value="<%= locals.oldName || '' %>"></div>
+    <button type="submit" class="btn btn-gold">Ekle</button>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th scope="col">Ad</th><th scope="col">Slug</th><th scope="col">Eser</th><th scope="col">Galeri resmi</th><th scope="col">İşlem</th></tr></thead>
+        <tbody>
+        <% rows.forEach(c => { %>
+            <tr>
+                <td><%= c.name %></td><td><%= c.slug %></td><td><%= c.artworks %></td><td><%= c.images %></td>
+                <td><div class="row-actions">
+                    <a href="/admin/categories/edit/<%= c.id %>" aria-label="Düzenle: <%= c.name %>">Düzenle</a>
+                    <form action="/admin/categories/delete/<%= c.id %>" method="POST" onsubmit="return confirm('Bu kategori silinsin mi?')">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="link-danger-artora" aria-label="Sil: <%= c.name %>">Sil</button>
+                    </form>
+                </div></td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</div>
+<%- include("../partials/bottom") %>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header", { active: "news" }) %>
+<main class="page wall">
+    <div class="page-wide">
+        <h1>Salondan <em>haberler</em></h1>
+        <% if (news.length) { %>
+        <div class="news-list">
+            <% news.forEach(item => { %>
+            <a class="news-item<%= item.image ? '' : ' no-image' %>" href="/news/<%= item.slug %>">
+                <% if (item.image) { %><div class="frame"><img src="/uploads/<%= item.image %>" alt="" loading="lazy"></div><% } %>
+                <div class="news-text">
+                    <time datetime="<%= item.createdAt.toISOString().slice(0, 10) %>"><%= item.createdAt.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) %></time>
+                    <h2><%= item.title %></h2>
+                    <p><%= item.content.length > 180 ? item.content.slice(0, 180).trim() + "…" : item.content %></p>
+                </div>
+            </a>
+            <% }) %>
+        </div>
+        <% } else { %><p>Henüz yayınlanmış haber yok.</p><% } %>
+    </div>
+</main>
+<%- include("../partials/footer") %>
+</body>
+</html>

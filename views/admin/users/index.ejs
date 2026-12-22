@@ -1,0 +1,33 @@
+<%- include("../partials/top", { active: "users" }) %>
+<h1>Kullanıcılar</h1>
+
+<% if (locals.message) { %><p class="notice ok" role="status"><%= message %></p><% } %>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th scope="col">Ad soyad</th><th scope="col">E-posta</th><th scope="col">Rol</th><th scope="col">Kayıt tarihi</th><th scope="col">İşlem</th></tr></thead>
+        <tbody>
+        <% users.forEach(user => { const isAdmin = user.role.name === "admin"; %>
+            <tr>
+                <td><%= user.name %> <%= user.surname %></td>
+                <td><%= user.email %></td>
+                <td><span class="role <%= user.role.name %>"><%= isAdmin ? "Admin" : "Kullanıcı" %></span></td>
+                <td><%= user.createdAt.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) %></td>
+                <td>
+                    <% if (user.id === currentUser.id) { %><span class="empty">Bu sensin</span><% } else { %>
+                    <div class="row-actions">
+                        <form action="/admin/users/role/<%= user.id %>" method="POST">
+                            <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+                            <input type="hidden" name="role" value="<%= isAdmin ? 'user' : 'admin' %>">
+                            <button type="submit" class="link-danger-artora" aria-label="<%= user.name %>: <%= isAdmin ? 'adminliği kaldır' : 'admin yap' %>"><%= isAdmin ? "Adminliği kaldır" : "Admin yap" %></button>
+                        </form>
+                    </div>
+                    <% } %>
+                </td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include("../partials/bottom") %>

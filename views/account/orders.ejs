@@ -1,0 +1,10 @@
+<%- include("_top", { tab: "orders" }) %>
+<h1>Siparişlerim</h1>
+<% if (orders.length) { orders.forEach(order => { %>
+<section class="order">
+    <header><h2>Sipariş <%= order.id %></h2><span><%= date(order.createdAt) %></span><span class="state"><%= statuses[order.status] %></span></header>
+    <ul><% order.orderItems.forEach(line => { %><li><span><%= line.title %></span><span class="num"><%= money(line.price) %></span></li><% }) %></ul>
+    <p>Toplam <b class="price num"><%= money(order.totalPrice) %></b></p>
+</section>
+<% }) } else { %><p>Henüz siparişin yok.</p><% } %>
+<%- include("_bottom") %>

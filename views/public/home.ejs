@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header", { active: "home" }) %>
+
+<main>
+<section class="hero wall">
+  <div class="track"></div>
+  <span class="lamp" style="left:20%;--tilt:8deg"></span>
+  <span class="lamp" style="left:52%;--tilt:-10deg"></span>
+  <span class="lamp" style="left:74%;--tilt:10deg"></span>
+  <span class="lamp" style="left:92%;--tilt:-6deg"></span>
+
+  <div class="wordmark">
+    <h2>ARTORA</h2>
+  </div>
+  <div class="wainscot"></div>
+  <div class="floor"></div>
+
+  <div class="intro">
+    <div class="kicker"><span class="roman">I</span><span class="rule"></span><span class="label">Sezon 01 · Açılış sergisi</span></div>
+    <h1>Her duvar <em>bir sahne,</em> her eser bir hikâye.</h1>
+    <p>Ressamların, illüstratörlerin ve dijital sanatçıların eserlerini sergilediği, sanatseverlerin keşfedip koleksiyon kurduğu çevrim içi bir galeri.</p>
+    <div class="cta">
+      <a href="/explore" class="btn btn-gold">Sergiyi keşfet →</a>
+      <a href="/auth/register" class="btn btn-line">Sanatçı ol</a>
+    </div>
+    <div class="stats">
+      <div><b class="num"><%= artworkCount %></b><span class="label">Eser</span></div>
+      <div><b class="num"><%= artistCount %></b><span class="label">Sanatçı</span></div>
+      <div><b class="num"><%= categories.length %></b><span class="label">Salon</span></div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="spot-pool"></div>
+    <svg class="easel" viewBox="0 0 520 760" aria-hidden="true">
+      <defs>
+        <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".22 .0045" numOctaves="5" seed="7" result="fine"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".035 .0025" numOctaves="2" seed="21" result="figure"/>
+          <feComposite in="fine" in2="figure" operator="arithmetic" k1="0" k2="1.1" k3=".7" k4="-.42" result="mix"/>
+          <feColorMatrix in="mix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 0 1" result="lum"/>
+          <feComponentTransfer in="lum" result="tone">
+            <feFuncR type="table" tableValues=".08 .15 .24 .34 .44 .54"/>
+            <feFuncG type="table" tableValues=".045 .085 .14 .2 .27 .33"/>
+            <feFuncB type="table" tableValues=".035 .06 .09 .125 .165 .2"/>
+          </feComponentTransfer>
+          <feDiffuseLighting in="fine" surfaceScale="1.6" lighting-color="#ffe9d2" result="relief"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+          <feComposite in="tone" in2="relief" operator="arithmetic" k1=".55" k2=".6" k3="0" k4="0"/>
+        </filter>
+        <pattern id="wood" patternUnits="userSpaceOnUse" width="520" height="760"><rect width="520" height="760" filter="url(#grain)"/></pattern>
+        <pattern id="woodH" patternUnits="userSpaceOnUse" width="520" height="760" patternTransform="rotate(90)"><rect width="520" height="760" filter="url(#grain)"/></pattern>
+        <pattern id="woodP" patternUnits="userSpaceOnUse" width="520" height="760" patternTransform="rotate(68)"><rect width="520" height="760" filter="url(#grain)"/></pattern>
+        <linearGradient id="litV" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity=".05"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="litH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+        <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset=".5" stop-color="#a77a2a"/><stop offset="1" stop-color="#5b3d0e"/></linearGradient>
+      </defs>
+      <polygon points="253,70 267,70 316,752 300,754" fill="url(#wood)"/><polygon points="253,70 267,70 316,752 300,754" fill="#000" opacity=".45"/>
+      <polygon points="236,30 254,30 112,756 88,752" fill="url(#wood)"/><polygon points="236,30 254,30 112,756 88,752" fill="url(#litV)"/>
+      <polygon points="266,30 284,30 432,752 408,756" fill="url(#wood)"/><polygon points="266,30 284,30 432,752 408,756" fill="url(#litV)"/>
+      <rect x="248" y="4" width="24" height="690" fill="url(#wood)"/><rect x="248" y="4" width="24" height="690" fill="url(#litV)"/>
+      <rect x="132" y="626" width="256" height="15" fill="url(#woodH)"/><rect x="132" y="626" width="256" height="15" fill="url(#litH)"/>
+      <polygon points="108,538 412,538 424,552 96,552" fill="url(#woodH)"/><polygon points="108,538 412,538 424,552 96,552" fill="#fff" opacity=".10"/>
+      <rect x="96" y="552" width="328" height="26" fill="url(#woodH)"/><rect x="96" y="552" width="328" height="26" fill="url(#litH)"/>
+      <rect x="96" y="530" width="328" height="8" fill="url(#woodH)"/><rect x="96" y="530" width="328" height="8" fill="#fff" opacity=".12"/>
+      <circle cx="286" cy="600" r="11" fill="url(#brass)"/><rect x="272" y="596" width="8" height="8" fill="#3b2a10"/>
+      <path d="M150 538 c6 0 9 4 8 10 c-1 6-4 9-6 9 c-2-4-4-8-2-19z" fill="#9c2a40" opacity=".9"/>
+      <rect x="330" y="534" width="26" height="5" rx="2" fill="#c9a24a" opacity=".85"/>
+    </svg>
+    <svg class="easel-clamp" id="clamp" viewBox="0 0 86 44" aria-hidden="true">
+      <rect x="0" y="6" width="86" height="30" fill="url(#woodH)"/><rect x="0" y="6" width="86" height="30" fill="url(#litH)"/><circle cx="43" cy="21" r="7" fill="url(#brass)"/>
+    </svg>
+    <div class="floor-shadow"></div>
+    <button class="arrow prev" id="prev" aria-label="Önceki eser"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="arrow next" id="next" aria-label="Sonraki eser"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <aside class="wall-label" aria-live="polite">
+      <div class="row label"><span id="l-no" class="num">01 / 06</span><span id="l-cat">Yağlı boya</span></div>
+      <h3 id="l-title">Ayçiçekleri</h3>
+      <p id="l-meta">Vincent van Gogh, 1889</p>
+      <div class="buy"><b id="l-price" class="num">₺1.250</b></div>
+      <div class="ticks" id="ticks"></div>
+    </aside>
+  </div>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="track-r" id="ribbon"><span>Açılış sergisi: Bordo Salon</span><i></i><% categories.forEach(category => { %><b><%= category.name %></b><i></i><% }) %><span>Günün eserini kazı, keşfet</span><i></i><span>Haftanın atölyesi: Egon Schiele</span><i></i></div></div>
+
+<section class="daily wall">
+  <div class="daily-copy">
+    <div class="kicker"><span class="roman">II</span><span class="rule"></span><span class="label">Günün eseri</span></div>
+    <h2 class="h2">Kazı, <em>keşfet.</em></h2>
+    <p>Her gün bir eser varak altın bir örtünün altında saklanır. İmleçle ya da parmağınla kazı; yarısını açtığında eser tümüyle ortaya çıkar.</p>
+    <div class="frame scratch" id="scratch">
+      <div class="inner"><img id="daily-img" alt="Günün eseri"><canvas id="scratch-canvas" aria-label="Kazıma alanı"></canvas></div>
+    </div>
+    <div class="reveal-info" id="reveal-info"><span class="hidden-hint">Örtünün altında ne var?</span></div>
+  </div>
+
+  <div class="float-wrap">
+    <div class="float-head">
+      <div>
+        <div class="kicker"><span class="roman">III</span><span class="rule"></span><span class="label">Bu hafta salonda</span></div>
+        <h2 class="h2">Yankılanan <em>başyapıtlar</em></h2>
+      </div>
+      <span class="bracket">[ Büyük ustalardan ]</span>
+    </div>
+    <div class="float" id="float"></div>
+  </div>
+</section>
+
+<% if (latest.length) { %>
+<section class="latest wall">
+  <div class="page-wide">
+    <div class="latest-head"><h2 class="h2">Salona <em>yeni asılanlar</em></h2><a href="/explore" class="btn btn-line">Bütün eserler →</a></div>
+    <div class="works"><% latest.forEach(item => { %><%- include("../partials/artwork-card", { item }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<section class="salon wall">
+  <div class="salon-head">
+    <div>
+      <div class="kicker"><span class="roman">IV</span><span class="rule"></span><span class="label">Renkle keşfet</span></div>
+      <h2 class="h2">Paleti çevir, <em>duvarı</em> yeniden as.</h2>
+    </div>
+    <p>Paletteki her boya, eserlerde baskın olan bir renk ailesidir. Tepedeki işaretin altına gelen boya seçilir ve salon duvarı o renge göre yeniden düzenlenir. Boyaya ya da listedeki adına tıklaman da yeterli.</p>
+  </div>
+  <div class="salon-grid">
+    <div class="dial-col">
+      <div class="dial">
+        <div class="pointer"><span class="label" id="pointer-name">Tüm renkler</span><i></i></div>
+        <div class="palette" id="palette">
+          <svg viewBox="0 0 440 440" aria-hidden="true">
+            <defs>
+              <mask id="palMask"><ellipse cx="220" cy="220" rx="212" ry="204" fill="#fff"/><circle cx="4" cy="260" r="46" fill="#000"/><circle cx="92" cy="238" r="26" fill="#000"/></mask>
+              <filter id="pshadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#000" flood-opacity=".5"/></filter>
+              <radialGradient id="palLight" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+            </defs>
+            <g filter="url(#pshadow)"><g mask="url(#palMask)">
+              <rect width="440" height="440" fill="url(#woodP)"/><rect width="440" height="440" fill="#0d0708" opacity=".18"/><rect width="440" height="440" fill="url(#palLight)"/>
+              <path d="M176 196 c30-18 80-20 104-4 c14 10 4 26-20 26 c-30 0-46 8-70 4 c-20-4-26-16-14-26z" fill="#9c2a40" opacity=".7"/>
+              <path d="M200 232 c26-6 64-2 74 10 c6 8-10 14-30 12 c-22-2-40 2-50-6 c-6-6-2-14 6-16z" fill="#c9a24a" opacity=".6"/>
+              <path d="M206 172 c18-8 44-6 50 2 c4 6-8 10-22 9 c-14 0-26 2-30-4z" fill="#f3ede6" opacity=".45"/>
+            </g></g>
+            <ellipse cx="220" cy="220" rx="211" ry="203" fill="none" stroke="rgba(236,212,143,.35)" stroke-width="2"/>
+            <circle cx="92" cy="238" r="26" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="dial-tools">
+        <button id="rot-l" aria-label="Paleti bir önceki renge çevir"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button>
+        <span class="label">Sürükle · çevir · seç</span>
+        <button id="rot-r" aria-label="Paleti bir sonraki renge çevir"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button>
+      </div>
+      <ul class="legend" id="legend"></ul>
+    </div>
+    <div class="hang" id="hang">
+      <div class="definition" id="definition">
+        <h3 id="def-word">renk</h3>
+        <div class="phon" id="def-phon">[ ren·k ] ad.</div>
+        <p id="def-text">Işığın göze ulaşan hâli; bir eseri ilk bakışta tanımlayan duygu. Bir boya seç, bu duvar o renge göre yeniden asılsın.</p>
+        <div class="def-foot"><span class="count label" id="def-count">12 eser duvarda</span><button type="button" class="again" id="show-all" hidden>Tüm duvarı göster</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="atelier wall" id="atelier">
+  <div class="atelier-grid">
+    <%- include("../partials/apron") %>
+    <div class="artist">
+      <div class="kicker"><span class="roman">V</span><span class="rule"></span><span class="label">Haftanın atölyesi</span></div>
+      <h2>Egon <em>Schiele</em></h2>
+      <p class="role">Ressam · Viyana · Figür ve otoportre</p>
+      <p class="bio">Çizginin gerginliğiyle tanınan, figürü ve otoportreyi yalın bir arka plan üzerinde inceleyen bir ressam.</p>
+      <div class="facts">
+        <div><b class="num">1890</b><span class="label">Doğum</span></div>
+        <div><b class="num">1918</b><span class="label">Ölüm</span></div>
+        <div><b class="num">28</b><span class="label">Yıllık ömür</span></div>
+      </div>
+      <div class="board-head"><h3>Ziyaretçi notları</h3><span class="label" style="opacity:.7"><%= noteCount %> not</span></div>
+      <% if (notes.length) { %>
+      <div class="notes" id="notes">
+        <% notes.forEach(note => { %>
+        <div class="note <%= note.color %>" style="--r:<%= (note.id * 37 % 50) / 10 - 2.5 %>deg">
+          <%= note.text %>
+          <small><%= note.author %> · <%= date(note.createdAt) %></small>
+          <% if (role === "admin") { %>
+          <form action="/admin/notes/delete/<%= note.id %>" method="POST" onsubmit="return confirm('Bu not kaldırılsın mı?')">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="from" value="home">
+            <button type="submit" aria-label="Kaldır: <%= note.text %>">Kaldır</button>
+          </form>
+          <% } %>
+        </div>
+        <% }) %>
+      </div>
+      <% } else { %><p>Henüz not yok. İlk notu sen bırak.</p><% } %>
+      <% if (currentUser) { %>
+      <form class="note-form" action="/notes" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div><label for="note-text" class="label">Atölyeye bir not bırak</label><input id="note-text" name="text" maxlength="90" required autocomplete="off" placeholder="Bu seriyi duvarımda görmek isterim"></div>
+        <div class="paper-colors" role="radiogroup" aria-label="Kâğıt rengi">
+          <input type="radio" name="color" value="yellow" class="yellow" aria-label="Sarı" checked>
+          <input type="radio" name="color" value="white" class="white" aria-label="Beyaz">
+          <input type="radio" name="color" value="pink" class="pink" aria-label="Pembe">
+        </div>
+        <button class="btn btn-gold" type="submit">Notu as</button>
+        <% if (noteError) { %><p class="err" role="alert">Not boş olamaz ve en fazla 90 karakter olabilir.</p><% } %>
+      </form>
+      <% } else { %><p class="note-login"><a class="link" href="/auth/login">Not bırakmak için giriş yap</a></p><% } %>
+    </div>
+  </div>
+</section>
+</main>
+
+<%- include("../partials/footer") %>
+<script src="/js/home.js"></script>
+</body>
+</html>

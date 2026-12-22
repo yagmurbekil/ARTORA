@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header", { active: "" }) %>
+<main class="page wall">
+    <div class="page-wide">
+        <nav class="chips" aria-label="Hesabım">
+            <% [["/account", "Eserlerim", "artworks"], ["/account/favorites", "Koleksiyonum", "favorites"], ["/account/cart", "Sepetim", "cart"], ["/account/orders", "Siparişlerim", "orders"], ["/account/profile", "Profilim", "profile"]].forEach(([href, text, key]) => { %>
+            <a href="<%= href %>"<%- tab === key ? ' class="on" aria-current="page"' : '' %>><%= text %></a>
+            <% }) %>
+        </nav>
+        <% if (locals.message) { %><div class="alert alert-ok" role="status"><%= message %></div><% } %>
+        <% if (locals.errors && errors.length) { %><div class="alert alert-error" role="alert"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div><% } %>

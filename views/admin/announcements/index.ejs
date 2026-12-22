@@ -1,0 +1,41 @@
+<%- include("../partials/top", { active: "announcements" }) %>
+<div class="page-head">
+    <h1>Haberler</h1>
+    <a href="/admin/announcements/add" class="btn btn-gold">Haber ekle</a>
+</div>
+
+<% if (locals.message) { %><p class="notice ok" role="status"><%= message %></p><% } %>
+
+<% if (announcements.length) { %>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th scope="col">Resim</th><th scope="col">Başlık</th><th scope="col">Durum</th><th scope="col">Yazar</th><th scope="col">Tarih</th><th scope="col">İşlem</th></tr></thead>
+        <tbody>
+        <% announcements.forEach(item => { %>
+            <tr>
+                <td>
+                    <% if (item.image) { %><img class="thumb" src="/uploads/<%= item.image %>" alt=""><% } else { %><span class="empty">Yok</span><% } %>
+                </td>
+                <td class="wrap"><%= item.title %></td>
+                <td><span class="role<%= item.isPublished ? ' admin' : '' %>"><%= item.isPublished ? "Yayında" : "Taslak" %></span></td>
+                <td><%= item.user ? item.user.name + " " + item.user.surname : "Silinmiş kullanıcı" %></td>
+                <td><%= item.createdAt.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) %></td>
+                <td>
+                    <div class="row-actions">
+                        <a href="/admin/announcements/edit/<%= item.id %>" aria-label="Düzenle: <%= item.title %>">Düzenle</a>
+                        <form action="/admin/announcements/delete/<%= item.id %>" method="POST" onsubmit="return confirm('Bu haber kalıcı olarak silinsin mi?')">
+                            <input type="hidden" name="_csrf" value="<%= locals.csrfToken %>">
+                            <button type="submit" class="link-danger-artora" aria-label="Sil: <%= item.title %>">Sil</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+</div>
+<% } else { %>
+<p class="empty">Henüz haber yok. İlk duyurunu "Haber ekle" ile oluşturabilirsin.</p>
+<% } %>
+
+<%- include("../partials/bottom") %>

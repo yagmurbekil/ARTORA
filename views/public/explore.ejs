@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr">
+<%- include("../partials/head") %>
+<body>
+<%- include("../partials/header", { active: "explore" }) %>
+<main class="page wall">
+    <div class="page-wide">
+        <h1><% if (selected) { %><%= selected.name %> <em>salonu</em><% } else { %>Eserleri <em>keşfet</em><% } %></h1>
+        <nav class="chips" aria-label="Kategoriler">
+            <a href="/explore"<%- selected ? '' : ' class="on" aria-current="page"' %>>Tümü</a>
+            <% categories.forEach(c => { const on = selected && selected.id === c.id; %>
+            <a href="/category/<%= c.slug %>"<%- on ? ' class="on" aria-current="page"' : '' %>><%= c.name %></a>
+            <% }) %>
+        </nav>
+        <% if (artworks.length) { %><div class="works"><% artworks.forEach(item => { %><%- include("../partials/artwork-card", { item }) %><% }) %></div>
+        <% } else { %><p><%= selected ? "Bu salonda henüz eser yok." : "Henüz yayınlanmış eser yok." %></p><% } %>
+    </div>
+</main>
+<%- include("../partials/footer") %>
+</body>
+</html>
