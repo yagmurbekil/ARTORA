@@ -1,18 +1,16 @@
-const T = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
-const img = (path, file) => `${T}${path}/${file}/960px-${file}`;
 const IMG = {
-  sun: img("9/9d", "Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg"),
-  scream: img("c/c5", "Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg"),
-  kiss: img("f/f3", "Gustav_Klimt_016.jpg"),
-  starry: img("e/ea", "Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"),
-  comp7: img("b/b4", "Vassily_Kandinsky%2C_1913_-_Composition_7.jpg"),
-  mond: img("a/a4", "Piet_Mondriaan%2C_1930_-_Mondrian_Composition_II_in_Red%2C_Blue%2C_and_Yellow.jpg"),
-  wave: img("a/a5", "Tsunami_by_hokusai_19th_century.jpg"),
-  lilies: img("a/aa", "Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg"),
-  dream: img("c/c6", "Henri_Rousseau_-_Il_sogno.jpg"),
-  jatte: img("b/b7", "Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg"),
-  schiele: img("b/b8", "Egon_Schiele_-_Self-Portrait_with_Physalis_-_Google_Art_Project.jpg"),
-  grb: "https://upload.wikimedia.org/wikipedia/commons/d/de/Kandinsky_-_Gelb-Rot-Blau%2C_1925.jpg"
+  sun: "/images/sun.jpg",
+  scream: "/images/scream.jpg",
+  kiss: "/images/kiss.jpg",
+  starry: "/images/starry.jpg",
+  comp7: "/images/comp7.jpg",
+  mond: "/images/mond.jpg",
+  wave: "/images/wave.jpg",
+  lilies: "/images/lilies.jpg",
+  dream: "/images/dream.jpg",
+  jatte: "/images/jatte.jpg",
+  schiele: "/images/schiele.jpg",
+  grb: "/images/grb.jpg"
 };
 const pad = n => String(n).padStart(2, "0");
 function framed(src, alt, cls = "") {
